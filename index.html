@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shan Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+#loader{
+position:fixed;inset:0;background:#0f172a;
+display:flex;justify-content:center;align-items:center;
+z-index:999;transition:1s;
+}
+#loader h1{color:#c084fc;}
+
+body{
+background:linear-gradient(270deg,#0f172a,#1e293b,#0f172a);
+background-size:400% 400%;
+animation:bgMove 15s ease infinite;
+color:#e2e8f0;
+overflow-x:hidden;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.progress{
+position:fixed;top:0;left:0;height:4px;width:0%;
+background:#c084fc;z-index:100;
+}
+
+.parallax{position:fixed;inset:0;z-index:-2;}
+.layer{
+position:absolute;width:500px;height:500px;border-radius:50%;
+filter:blur(120px);opacity:.2;
+animation:float 10s infinite alternate;
+}
+.l1{background:#c084fc; top:10%; left:10%;}
+.l2{background:#60a5fa; bottom:10%; right:10%;}
+
+@keyframes float{
+from{transform:translateY(0);}
+to{transform:translateY(40px);}
+}
+
+nav{
+position:fixed;width:100%;display:flex;
+justify-content:center;gap:40px;padding:20px;
+backdrop-filter:blur(10px);z-index:50;
+}
+nav span{cursor:pointer;}
+nav span:hover{color:#c084fc;}
+
+.hero{
+height:100vh;display:flex;flex-direction:column;
+justify-content:center;align-items:center;text-align:center;
+}
+
+@keyframes bounceProfile{
+0%{ transform: translateY(0); }
+50%{ transform: translateY(-15px); }
+100%{ transform: translateY(0); }
+}
+
+.profile{
+width:140px;height:140px;border-radius:50%;
+object-fit:cover;border:3px solid rgba(255,255,255,.2);
+margin-bottom:20px;
+animation: bounceProfile 2.5s ease-in-out infinite;
+box-shadow:0 0 25px rgba(192,132,252,0.6);
+}
+
+.hero h1{font-size:55px;}
+.hero p{color:#94a3b8;}
+
+.section{
+min-height:100vh;padding:120px 10%;
+opacity:0;transform:translateY(50px);transition:1s;
+}
+.section.active{opacity:1;transform:translateY(0);}
+
+.grid{
+display:grid;grid-template-columns:1fr 1fr;gap:40px;
+}
+
+.card{
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.1);
+padding:25px;border-radius:20px;
+backdrop-filter:blur(12px);transition:.4s;
+position:relative;
+}
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 35px rgba(192,132,252,.35);
+}
+
+.card h3{
+color:#c084fc;margin-bottom:10px;
+display:flex;align-items:center;gap:8px;
+}
+
+.btn{
+margin-top:12px;padding:10px 18px;
+background:linear-gradient(45deg,#c084fc,#60a5fa);
+color:#000;border-radius:20px;cursor:pointer;
+display:inline-block;
+}
+
+.timeline{
+position:relative;margin-top:15px;
+padding-left:25px;border-left:2px solid rgba(192,132,252,0.4);
+}
+.timeline-item{margin-bottom:25px;position:relative;}
+.timeline-item span{
+position:absolute;left:-13px;top:5px;width:14px;height:14px;
+background:#c084fc;border-radius:50%;
+box-shadow:0 0 15px #c084fc;
+animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+from{box-shadow:0 0 5px #c084fc;}
+to{box-shadow:0 0 20px #c084fc;}
+}
+
+.visualizer{display:flex;gap:4px;align-items:flex-end;height:25px;margin-top:10px;}
+.bar{width:4px;height:10px;background:#c084fc;animation:beat 1s infinite ease-in-out;}
+.bar:nth-child(2){animation-delay:.1s;}
+.bar:nth-child(3){animation-delay:.2s;}
+.bar:nth-child(4){animation-delay:.3s;}
+.bar:nth-child(5){animation-delay:.4s;}
+
+@keyframes beat{
+0%,100%{height:6px;}
+50%{height:25px;}
+}
+
+.music-btn{
+margin-top:10px;padding:10px 18px;
+background:#60a5fa;color:#000;border-radius:20px;cursor:pointer;
+}
+
+.modal{
+position:fixed;inset:0;background:rgba(0,0,0,.7);
+display:none;justify-content:center;align-items:center;
+z-index:200;
+}
+.modal-content{
+background:#1e293b;padding:30px;border-radius:15px;
+max-width:500px;text-align:center;
+}
+
+#album{
+display:none;margin-top:15px;
+grid-template-columns:1fr 1fr;gap:10px;
+}
+#album img{width:100%;border-radius:10px;}
+
+footer{text-align:center;padding:30px;opacity:.7;}
+a{text-decoration:none;}
+a:hover{opacity:.8;}
+</style>
+</head>
+
+<body>
+
+<div id="loader"><h1>Loading Portfolio...</h1></div>
+<div class="progress" id="progress"></div>
+
+<div class="parallax">
+<div class="layer l1"></div>
+<div class="layer l2"></div>
+</div>
+
+<nav>
+<span onclick="go('home')">Home</span>
+<span onclick="go('about')">About</span>
+<span onclick="go('contact')">Contact</span>
+</nav>
+
+<section id="home" class="hero">
+<img src="profile.jpg" class="profile">
+<h1>Shan Maxine</h1>
+<p>19 years old • Learning • Growing • Improving</p>
+</section>
+
+<section id="about" class="section">
+<div class="grid">
+
+<div>
+<h2>Profile</h2>
+
+<div class="card">
+<p><b>SHAN MAXINE P. ENGLATERRA</b></p>
+<p>Gun-ob Kinalumsan, Lapu-Lapu City</p>
+<p>19 years old</p>
+</div>
+
+<div class="card">
+<h3><i data-lucide="user"></i> Identity</h3>
+<p>Gender: Female</p>
+<p>Civil Status: Single</p>
+<p>Citizenship: Filipino</p>
+</div>
+
+<div class="card">
+<h3><i data-lucide="brain"></i> About Me</h3>
+<p>
+I’m a student who enjoys exploring technology and creativity. I like designing simple websites and learning how things work behind the screen. I believe in continuous learning and improving step by step.
+</p>
+</div>
+
+<div class="card">
+<h3>Hobbies</h3>
+<p>
+• Organizing and decorating my space<br>
+• Collecting cute items<br>
+• Playing sports (badminton)<br>
+• Jogging
+</p>
+</div>
+
+<div class="card">
+<h3><i data-lucide="graduation-cap"></i> Education</h3>
+<div class="timeline">
+<div class="timeline-item"><span></span><p><b>Elementary</b><br>Babag I Elementary</p></div>
+<div class="timeline-item"><span></span><p><b>Junior High</b><br>Babag I National HS</p></div>
+<div class="timeline-item"><span></span><p><b>Senior High</b><br>Babag I Senior HS</p></div>
+</div>
+</div>
+
+</div>
+
+<div>
+
+<h2>Projects</h2>
+
+<div class="card">
+<p>School Activity Website</p>
+<div class="btn" onclick="openModal('HTML/CSS/JS school project focused on layout and structure.')">View</div>
+</div>
+
+<div class="card">
+<p>Portfolio Design Practice</p>
+<div class="btn" onclick="openModal('UI practice with modern glass design and animations.')">View</div>
+</div>
+
+<!-- RUNNING BUTTON -->
+<div class="card">
+<h3>Try Me 😆</h3>
+<div class="btn" id="runBtn" onmouseover="moveBtn()">Catch Me 😂</div>
+</div>
+
+<div class="card">
+<h3>Album</h3>
+<div class="btn" onclick="toggleAlbum()">Open Album</div>
+<div id="album">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+</div>
+</div>
+
+<div class="card">
+<h3>Now</h3>
+<p>Listening to: <b>Patyon Tikas Kalami</b></p>
+
+<div class="visualizer">
+<div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+</div>
+
+<div class="music-btn" onclick="toggleMusic()">Play / Pause</div>
+
+<p style="margin-top:10px;">Reading: Personal growth</p>
+<p>Focus: Skill improvement</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section id="contact" class="section">
+<h2>Contact</h2>
+<div class="card">
+<div class="btn" onclick="toggleContact()">Show Contact</div>
+<div id="contactInfo" style="display:none;margin-top:10px;">
+<p>📱 09305523225</p>
+<p>📧 <a href="mailto:shanmaxineenglaterra@gmail.com" style="color:#60a5fa;">shanmaxineenglaterra@gmail.com</a></p>
+<p>📘 <a href="https://www.facebook.com/shanny.maxine11" target="_blank" style="color:#60a5fa;">Facebook Profile</a></p>
+</div>
+</div>
+</section>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<p id="modalText"></p>
+<div class="btn" onclick="closeModal()">Close</div>
+</div>
+</div>
+
+<footer>© 2026 SHAN MAXINE P. ENGLATERRA</footer>
+
+<script>
+lucide.createIcons();
+
+window.onload=()=>{
+setTimeout(()=>{
+document.getElementById("loader").style.opacity="0";
+setTimeout(()=>document.getElementById("loader").style.display="none",800);
+},1000);
+}
+
+window.addEventListener("scroll",()=>{
+let scroll=document.documentElement.scrollTop;
+let height=document.documentElement.scrollHeight-window.innerHeight;
+document.getElementById("progress").style.width=(scroll/height)*100+"%";
+
+document.querySelectorAll(".section").forEach(sec=>{
+let top=sec.getBoundingClientRect().top;
+if(top<window.innerHeight-100) sec.classList.add("active");
+});
+});
+
+function go(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function toggleContact(){
+let el=document.getElementById("contactInfo");
+el.style.display=el.style.display==="block"?"none":"block";
+}
+
+function toggleAlbum(){
+let album=document.getElementById("album");
+album.style.display = album.style.display==="grid" ? "none" : "grid";
+}
+
+function moveBtn(){
+let btn=document.getElementById("runBtn");
+btn.style.position="absolute";
+btn.style.top=Math.random()*80+"%";
+btn.style.left=Math.random()*80+"%";
+}
+
+function openModal(text){
+document.getElementById("modal").style.display="flex";
+document.getElementById("modalText").innerText=text;
+}
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+let playing=true;
+function toggleMusic(){
+playing=!playing;
+document.querySelectorAll(".bar").forEach(bar=>{
+bar.style.animationPlayState = playing ? "running" : "paused";
+});
+}
+</script>
+
+</body>
+</html>
